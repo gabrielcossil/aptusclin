@@ -1,0 +1,33 @@
+/* Aptus Clin — tela de login */
+(()=>{
+const A=VT.A;
+const st=document.createElement('style');st.textContent=`
+.lgw{min-height:100vh;display:grid;place-items:center;background:radial-gradient(1200px 600px at 50% -10%,color-mix(in srgb,var(--ac) 10%,transparent),transparent 70%),var(--bg);padding:24px}
+.lgc{width:100%;max-width:400px;text-align:center}
+.lgo{display:inline-flex;align-items:center;gap:10px;margin-bottom:34px}.lgo svg{width:42px;height:42px}.lgo span{font-size:24px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}.lgo span em{font-style:normal;color:var(--ac)}
+.lgb{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:28px;box-shadow:0 10px 30px #0000000d;text-align:left}
+.lgb h1{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:0 0 20px;text-align:center}
+.sso{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:44px;border:1px solid var(--ln);background:var(--card);border-radius:10px;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:10px;cursor:pointer}.sso:hover{background:var(--bg)}.sso svg{width:18px;height:18px}
+.sso.dk{background:#111;color:#fff;border-color:#111}.sso.dk:hover{background:#262626}
+.lgor{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:12.5px;margin:6px 0 16px}.lgor::before,.lgor::after{content:"";flex:1;height:1px;background:var(--ln)}
+.lgb label{font-size:13px;font-weight:600;color:var(--ink);margin:12px 0 6px;display:block}
+.lgx{display:flex;align-items:center;justify-content:space-between;margin:14px 0 18px;font-size:13px}.lgx label{margin:0;font-weight:500;display:flex;gap:7px;align-items:center}
+.lnk{border:0;background:none;padding:0;color:var(--ac);font-weight:600;font-size:13px;cursor:pointer}
+.lgft{font-size:12px;color:var(--mut);margin-top:22px;line-height:1.6}
+.lgback{border:0;background:none;color:var(--mut);font-size:13px;display:inline-flex;gap:6px;align-items:center;padding:0;margin-bottom:14px;cursor:pointer}`;document.head.append(st);
+const LOGO=`<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="var(--ac)"/><path d="M14 35L22.5 13.5h3L34 35" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.5 27h11" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><circle cx="35.5" cy="13" r="3.2" fill="#7ee0c3"/></svg>`;
+const GI=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 12h8M12 3a9 9 0 0 0 0 18"/></svg>`,AI=`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.6zM14.1 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z"/></svg>`,MI=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>`;
+const terms=`<div class="lgft">Ao continuar, você concorda com os <button type="button" class="lnk" style="font-size:12px" data-a="lgTerms" data-k="t">Termos de uso</button> e a <button type="button" class="lnk" style="font-size:12px" data-a="lgTerms" data-k="p">Política de privacidade</button> da Aptus Clin.</div>`;
+VT.loginH=()=>{const em=VT.lgEm;return `<div class="lgw"><div class="lgc"><div class="lgo">${LOGO}<span>Aptus <em>Clin</em></span></div><div class="lgb">
+${em?`<button type="button" class="lgback" data-a="lgBack">← Outras formas de entrar</button><h1 style="text-align:left;margin-bottom:4px">Entrar com e-mail</h1><form id="lf"><label for="le">E-mail</label><input class="in" id="le" type="email" value="ana@clinica.com.br" autocomplete="username" required><label for="lp">Senha</label><input class="in" id="lp" type="password" value="demo1234" autocomplete="current-password" required>
+<div class="lgx"><label><input type="checkbox" checked> Manter conectado</label><button type="button" class="lnk" data-a="lgForgot">Esqueci minha senha</button></div><button class="btn w" style="min-height:44px">Entrar</button></form>`
+:`<h1>Entrar</h1><button class="sso" data-a="lgSso" data-k="Google">${GI}Entrar com o Google</button><button class="sso dk" data-a="lgSso" data-k="Apple">${AI}Entrar com a Apple</button><div class="lgor">ou</div><button class="sso" data-a="lgMail">${MI}Entrar com o e-mail</button>`}
+<p style="text-align:center;font-size:13px;color:var(--mut);margin:18px 0 0">Ainda não tem conta? <button class="lnk" data-a="signup">Criar conta</button></p></div>${terms}</div></div>`};
+Object.assign(A,{lgMail:()=>{VT.lgEm=1;VT.render();setTimeout(()=>{const e=document.getElementById('lp');e&&e.focus()},30)},lgBack:()=>{VT.lgEm=0;VT.render()},
+lgSso:el=>{VT.toast('Conectando com a conta '+el.dataset.k+'…');setTimeout(()=>{VT.S.logged=true;VT.lgEm=0;VT.render()},700)},
+lgForgot:()=>VT.modal(VT.mh('Redefinir senha','Informe o e-mail da sua conta para receber o link de redefinição.')+`<form id="lgfp"><label>E-mail</label><input class="in" id="lgfe" type="email" value="${document.getElementById('le')?.value||''}" required><button class="btn w" style="margin-top:14px">Enviar link</button></form>`),
+sub_lgfp:()=>{VT.close();VT.toast('Link de redefinição enviado para '+VT.val('lgfe'))},
+lgTerms:el=>VT.modal(VT.mh(el.dataset.k=='t'?'Termos de uso':'Política de privacidade','Aptus Clin · atualizado em 12/12/2026')+(el.dataset.k=='t'?
+`<p>A Aptus Clin oferece um sistema de gestão para clínicas de odontologia e estética. Ao usar a plataforma, a clínica se responsabiliza pelas informações cadastradas e pelo acesso concedido à sua equipe.</p><p>O uso é pessoal e intransferível por usuário. É proibido usar o sistema para fins ilícitos ou para armazenar dados sem a autorização dos pacientes.</p><p>Os planos, valores e condições de cancelamento são os informados na contratação.</p>`
+:`<p>Tratamos os dados de clínicas e pacientes conforme a Lei Geral de Proteção de Dados (LGPD). Os dados de saúde são usados apenas para o atendimento e ficam armazenados com criptografia.</p><p>Gravações de consulta só são feitas com a autorização assinada pelo paciente. O paciente pode pedir acesso, correção ou exclusão dos seus dados a qualquer momento.</p><p>Não vendemos dados a terceiros. Integrações externas só recebem as informações necessárias ao serviço contratado.</p>`)+'<p class="mut" style="font-size:12px">Texto de demonstração do protótipo.</p>')});
+})();
